@@ -6,7 +6,7 @@ from web_search import search_web
 
 MODEL_NAME = "llama-3.1-8b-instant"
 
-GROQ_API_KEY = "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"
+GROQ_API_KEY = "put any api key here like groq etc"
 
 
 def ask_online_ai(message: str) -> Optional[str]:
