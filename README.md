@@ -49,7 +49,7 @@ NIX/
 │   ├── main.py              # Main command router and voice loop
 │   ├── audio.py             # Push-to-talk recording
 │   ├── stt.py               # Speech-to-text
-│   ├── tts.py               # Text-to-speech
+│   ├── tts.py                # Text-to-speech
 │   ├── online_ai.py         # Groq AI integration
 │   ├── web_search.py        # Tavily live web search
 │   ├── file_manager.py      # Safe file and folder operations
@@ -74,7 +74,7 @@ NIX stores personal memory locally and restricts file operations to common home 
 - Music
 - Videos
 
-Files are moved to Trash rather than permanently deleted. API keys and personal memory files should never be committed to GitHub.
+Files are moved to Trash rather than permanently deleted. API keys and personal memory files should never be committed to GitHub. Store API keys in the ignored local `.env` file or in the process environment.
 
 ## Requirements
 
@@ -83,6 +83,17 @@ Files are moved to Trash rather than permanently deleted. API keys and personal 
 - A working microphone and speakers
 - Groq API key for online AI
 - Tavily API key for live web search
+
+## Configure API keys
+
+Copy the example file and add your own provider keys:
+
+```bash
+cp .env.example .env
+chmod 600 .env
+```
+
+Edit `.env` and replace the placeholder values. NIX reads the keys from this file when it starts. You can also provide `GROQ_API_KEY` and `TAVILY_API_KEY` directly in the process environment; environment values take precedence. Groq enables online AI, while Tavily adds live web-search context. Either service can be left unset.
 
 ## Run NIX
 
