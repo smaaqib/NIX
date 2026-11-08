@@ -49,7 +49,7 @@ NIX/
 │   ├── main.py              # Main command router and voice loop
 │   ├── audio.py             # Push-to-talk recording
 │   ├── stt.py               # Speech-to-text
-│   ├── tts.py                # Text-to-speech
+│   ├── tts.py               # Text-to-speech
 │   ├── online_ai.py         # Groq AI integration
 │   ├── web_search.py        # Tavily live web search
 │   ├── file_manager.py      # Safe file and folder operations
