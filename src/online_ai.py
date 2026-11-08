@@ -1,15 +1,17 @@
 from typing import Optional
 
 from groq import Groq
+from config import GROQ_API_KEY
 from web_search import search_web
 
 
 MODEL_NAME = "llama-3.1-8b-instant"
 
-GROQ_API_KEY = "put any api key here like groq etc"
-
 
 def ask_online_ai(message: str) -> Optional[str]:
+    if not GROQ_API_KEY:
+        return None
+
     try:
         web_context = search_web(message)
 
@@ -17,7 +19,6 @@ def ask_online_ai(message: str) -> Optional[str]:
             "You are NIX, a fast and helpful Linux voice assistant. "
             "Answer clearly in natural English. "
             "Answer in one or two short sentences unless asked for detail."
-            
         )
 
         if web_context:

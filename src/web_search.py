@@ -1,12 +1,13 @@
 from typing import Optional
 
 from tavily import TavilyClient
-
-
-TAVILY_API_KEY = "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"
+from config import TAVILY_API_KEY
 
 
 def search_web(query: str) -> Optional[str]:
+    if not TAVILY_API_KEY:
+        return None
+
     try:
         client = TavilyClient(api_key=TAVILY_API_KEY)
 
